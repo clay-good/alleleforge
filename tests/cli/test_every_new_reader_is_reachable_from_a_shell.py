@@ -25,6 +25,7 @@ import inspect
 from pathlib import Path
 
 import pytest
+from click import unstyle
 from typer.testing import CliRunner
 
 from alleleforge.cli.main import ExitCode, app
@@ -103,7 +104,7 @@ def test_the_region_is_required_rather_than_guessed(
         ["data", "haplotypes", str(vcf), "--samples", str(ped), "--out", str(tmp_path / "p.tsv")],
     )
     assert result.exit_code != ExitCode.OK
-    assert "--region" in result.output + (result.stderr or "")
+    assert "--region" in unstyle(result.output + (result.stderr or ""))
 
 
 def test_a_window_with_no_variants_is_refused_not_written_empty(

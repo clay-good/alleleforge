@@ -25,6 +25,7 @@ run twice, and doing it silently would be the old behaviour wearing a new URL.
 
 from __future__ import annotations
 
+import asyncio
 import re
 from pathlib import Path
 
@@ -42,6 +43,7 @@ async def _finished(client: httpx.AsyncClient, path: str, body: dict[str, object
     assert submitted.status_code == 202, submitted.text
     job_id = submitted.json()["job_id"]
     for _ in range(600):
+        await asyncio.sleep(0.01)
         status = (await client.get(f"/api/jobs/{job_id}")).json()
         if status["state"] in ("done", "error"):
             assert status["state"] == "done", status
@@ -135,6 +137,7 @@ async def test_a_result_is_behind_the_same_token_as_the_run(reference) -> None:
         assert submitted.status_code == 202, submitted.text
         job_id = submitted.json()["job_id"]
         for _ in range(600):
+            await asyncio.sleep(0.01)
             status = (await client.get(f"/api/jobs/{job_id}", headers=headers)).json()
             if status["state"] in ("done", "error"):
                 break
@@ -151,6 +154,7 @@ async def test_a_failed_job_does_not_render_as_a_result(client: httpx.AsyncClien
     assert submitted.status_code == 202, submitted.text
     job_id = submitted.json()["job_id"]
     for _ in range(600):
+        await asyncio.sleep(0.01)
         status = (await client.get(f"/api/jobs/{job_id}")).json()
         if status["state"] in ("done", "error"):
             break
