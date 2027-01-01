@@ -112,7 +112,7 @@ class SourceSnapshot(BaseModel):
     individual blobs is the hub client's, against the metadata upstream published for
     that revision.
 
-    Args:
+    Attributes:
         repo: Upstream repository, ``owner/name``.
         revision: A full 40-character lower-case commit sha.
     """

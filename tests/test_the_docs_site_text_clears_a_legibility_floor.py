@@ -274,7 +274,7 @@ def test_the_theme_still_needs_the_floor() -> None:
     # 1. The root scale. Every px figure in palette.css's comment is computed from it,
     #    and the memory of this finding was once written down against a 16px root,
     #    which made every number in it wrong by 25%.
-    roots = {float(m) for m in re.findall(r"html\{font-size:([0-9.]+)%", css)}
+    roots = {float(m) for m in re.findall(r"html\{[^}]*?font-size:([0-9.]+)%", css)}
     assert 125.0 in roots, (
         f"mkdocs-material no longer sets a 125% base root font-size (found {roots}); "
         "re-derive the pixel figures in docs/assets/css/palette.css"
